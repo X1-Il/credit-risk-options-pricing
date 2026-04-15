@@ -1,0 +1,10 @@
+{
+  "delta_call": 0.636831,
+  "delta_put": -0.363169,
+  "gamma": 0.018762,
+  "vega": 0.37524,
+  "theta_call": -0.017573,
+  "theta_put": -0.004542,
+  "rho_call": 0.532325,
+  "rho_put": -0.418905
+}

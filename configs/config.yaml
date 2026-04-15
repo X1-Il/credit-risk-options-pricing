@@ -1,0 +1,86 @@
+# =============================================================================
+# Project Configuration
+# =============================================================================
+# All hyperparameters, paths, and constants in one place.
+# Modify this file to reproduce experiments with different settings.
+
+# ── Paths ────────────────────────────────────────────────────────────────────
+paths:
+  data_raw:       "data/raw"
+  data_processed: "data/processed"
+  figures:        "figures"
+  report:         "report"
+
+# ── Data Generation ──────────────────────────────────────────────────────────
+data:
+  n_samples:    8000
+  test_size:    0.25
+  val_size:     0.15        # Fraction of training set for validation
+  random_state: 42
+  target_default_rate: 0.15 # Approximate target default rate
+
+# ── Credit Risk Models ───────────────────────────────────────────────────────
+credit_models:
+  logistic_regression:
+    C: 1.0
+    max_iter: 2000
+    solver: "lbfgs"
+    penalty: "l2"
+
+  random_forest:
+    n_estimators: 500
+    max_depth: 15
+    min_samples_leaf: 8
+    min_samples_split: 20
+    max_features: "sqrt"
+
+  gradient_boosting:
+    n_estimators: 300
+    max_depth: 5
+    learning_rate: 0.05
+    subsample: 0.8
+    min_samples_leaf: 10
+
+  xgboost_proxy:  # Simulated via GradientBoosting with different params
+    n_estimators: 400
+    max_depth: 6
+    learning_rate: 0.03
+    subsample: 0.85
+    min_samples_leaf: 5
+
+  neural_network:
+    hidden_layers: [128, 64, 32]
+    activation: "relu"
+    solver: "adam"
+    max_iter: 800
+    early_stopping: true
+    validation_fraction: 0.15
+    learning_rate_init: 0.001
+    alpha: 0.0001  # L2 regularization
+
+# ── Options Pricing ──────────────────────────────────────────────────────────
+options:
+  monte_carlo:
+    n_simulations: 200000
+    n_time_steps: 252      # Daily steps for path-dependent
+    antithetic: true       # Variance reduction
+
+  neural_network_pricer:
+    n_train: 50000
+    n_test:  10000
+    hidden_layers: [256, 128, 64, 32]
+    activation: "relu"
+    max_iter: 1000
+    learning_rate_init: 0.001
+
+  greeks:
+    bump_size: 0.01        # For finite-difference Greeks
+
+# ── Visualization ────────────────────────────────────────────────────────────
+plotting:
+  dpi: 300
+  figsize_standard: [8, 6]
+  figsize_wide:     [12, 6]
+  figsize_square:   [7, 7]
+  style: "seaborn-v0_8-whitegrid"
+  palette: "deep"
