@@ -80,8 +80,6 @@ python main.py --credit-only
 # Run options pricing only
 python main.py --options-only
 
-# Generate LaTeX tables from results
-python -m src.generate_latex_tables
 ```
 
 ---
